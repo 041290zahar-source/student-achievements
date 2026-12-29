@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Достижения студентов</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:auto;padding:16px;color:#1d2530}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;border-bottom:3px solid #1f5f8b;padding-bottom:10px}
+a{color:#1f5f8b} article{border-bottom:1px solid #ccd;padding:12px 0}
+input,select,textarea,button{font:inherit;padding:6px;max-width:100%}
+button{background:#1f5f8b;color:#fff;border:0;border-radius:4px;cursor:pointer}
+table{width:100%;border-collapse:collapse} td,th{border-bottom:1px solid #ccd;padding:6px;text-align:left}
+.approved{color:#176b36}.rejected,.errorlist{color:#a32020}.pending{color:#8a5a00}
+</style>
+</head>
+<body>
+{% if user.is_authenticated %}
+<nav>
+  {% if user.role == "student" %}<a href="{% url 'my_list' %}">Мои достижения</a> <a href="{% url 'add' %}">Добавить</a>{% endif %}
+  {% if user.role == "curator" %}<a href="{% url 'queue' %}">Очередь проверки</a>{% endif %}
+  {% if user.role != "student" %}<a href="{% url 'rating' %}">Рейтинг</a>{% endif %}
+  {% if user.is_staff %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Выйти ({{ user }})</button></form>
+</nav>
+{% endif %}
+{% for m in messages %}<p><strong>{{ m }}</strong></p>{% endfor %}
+{% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Рейтинг</h1>
+<form>
+  <select name="group"><option value="">Все группы</option>
+  {% for g in groups %}<option value="{{ g.pk }}" {% if request.GET.group == g.pk|stringformat:"s" %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+  с <input type="date" name="date_from" value="{{ request.GET.date_from }}">
+  по <input type="date" name="date_to" value="{{ request.GET.date_to }}">
+  <button>Показать</button>
+</form>
+<p><a href="{% url 'export_csv' %}?{{ request.GET.urlencode }}">Скачать CSV</a></p>
+<table><tr><th>Место</th><th>Студент</th><th>Группа</th><th>Баллы</th></tr>
+{% for s in students %}<tr><td>{{ forloop.counter }}</td><td><a href="{% url 'portfolio' s.pk %}">{{ s }}</a></td><td>{{ s.group|default:"" }}</td><td>{{ s.total }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Очередь проверки</h1>
+{% for a in items %}
+<article>
+  <strong>{{ a.title }}</strong><br>
+  {{ a.student }}, {{ a.student.group }}<br>
+  {{ a.category }}, {{ a.get_level_display }}, {{ a.event_date|date:"d.m.Y" }}<br>
+  {{ a.description }}<br><a href="{% url 'proof' a.pk %}">Открыть подтверждение</a>
+  <form method="post" action="{% url 'review' a.pk %}">{% csrf_token %}
+    <input name="comment" placeholder="Комментарий">
+    <button name="action" value="approve">Подтвердить</button>
+    <button name="action" value="reject">Отклонить</button>
+  </form>
+</article>
+{% empty %}<p>Новых заявок нет.</p>{% endfor %}
+{% endblock %}

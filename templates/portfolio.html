@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ student }}</h1>
+<p>Группа: {{ student.group|default:"не указана" }}. Баллы: <strong>{{ total }}</strong></p>
+{% for a in items %}
+<article>
+  <strong>{{ a.title }}</strong><br>
+  {{ a.category }}, {{ a.get_level_display }}, {{ a.event_date|date:"d.m.Y" }}<br>
+  <span class="{{ a.status }}">{{ a.get_status_display }}</span>, баллы: {{ a.points }}
+  {% if a.comment %}<br>Комментарий: {{ a.comment }}{% endif %}
+  <br><a href="{% url 'proof' a.pk %}">Файл</a>
+  {% if own and a.status != "approved" %}
+  <a href="{% url 'edit' a.pk %}">Изменить</a>
+  <form method="post" action="{% url 'delete' a.pk %}">{% csrf_token %}<button>Удалить</button></form>
+  {% endif %}
+</article>
+{% empty %}<p>Достижений пока нет.</p>{% endfor %}
+{% endblock %}
